@@ -1,16 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 import data from "./Data/data.json"
+import CommentList from './components/comments/CommentList';
 
 const App = () => {
+  const [comments, setComments] = useState(data.comments);
+
   const currentUser = data.currentUser;
-  const comments = data.comments;
 
   return (
-    <div>
-      <h1>Interactive Comments</h1>
-      <p>Current user: {currentUser.username}</p>
-      <p>Total comments: {comments.length}</p>
-    </div>
+    <main>
+      <CommentList comments={comments} />
+    </main>
   )
 }
 
