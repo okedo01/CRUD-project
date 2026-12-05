@@ -1,19 +1,15 @@
-import React, { useState } from 'react'
-import commentsData from "./Data/data.json"
+import React from 'react'
+import data from "./Data/data.json"
 
 const App = () => {
-  const [comments, setComments] = useState(commentsData);
-  console.log(commentsData);
-  console.log(Array.isArray(commentsData));
-
+  const currentUser = data.currentUser;
+  const comments = data.comments;
 
   return (
     <div>
-      {comments.map(comment => (
-        <div key={comment.id}>
-          {comment.content}
-        </div>
-      ))}
+      <h1>Interactive Comments</h1>
+      <p>Current user: {currentUser.username}</p>
+      <p>Total comments: {comments.length}</p>
     </div>
   )
 }
