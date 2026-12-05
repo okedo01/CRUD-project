@@ -8,7 +8,10 @@ const Commet = ({ comment }) => {
         <img src={comment.user.image.png} alt={comment.user.username} />
         <h3>{comment.user.username}</h3>
         <p>{comment.createdAt}</p>
-        <p className='content'>{comment.content}</p>
+        <button>reply</button>
+        <div>
+          <p className='content'>{comment.content}</p>
+        </div>
       </div>
     </article>
   )
