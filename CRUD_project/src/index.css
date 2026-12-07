@@ -4,8 +4,7 @@
     box-sizing: border-box;
 }
 
-article {
-    margin: auto 10px;
+article, reply {
     padding: 20px;
     display: grid;
     grid-template-columns: 60px 1fr;
@@ -59,6 +58,7 @@ article {
 }
 .reply button {
     border: none;
+    cursor: pointer;
 }
 .content {
     margin: 15px;
