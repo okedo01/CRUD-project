@@ -1,20 +1,55 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 article {
     margin: auto 10px;
     padding: 20px;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
 }
-.score {
 
+.score {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    background: #f5f6fa;
+    border-radius: 10px;
+    padding: 10px;
+    height: 110px;
 }
+
+.score button {
+    border: none;
+    cursor: pointer;
+}
+
+.comment-body {
+    display: flex;
+    flex-direction: column;
+}
+
 .wrapper {
-display: flex;
-justify-content: space-between;
-align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-.content {
-    display: inline;
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
+
+.hero img {
+    height: 25px;
+    width: 25px;
+}
+
+.content {}
