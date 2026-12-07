@@ -15,7 +15,10 @@ const Commet = ({ comment }) => {
             <h3>{comment.user.username}</h3>
             <p>{comment.createdAt}</p>
           </div>
-          <button>reply</button>
+          <div className='reply'>
+            <img src="/images/icon-reply.svg" alt="icon-reply" />
+            <button>reply</button>
+          </div>
         </div>
         <p className='content'>{comment.content}</p>
       </div>

@@ -10,6 +10,8 @@ article {
     display: grid;
     grid-template-columns: 60px 1fr;
     gap: 20px;
+    background-color: #f5f6fa;
+    margin: 20px;
 }
 
 .score {
@@ -39,7 +41,6 @@ article {
     justify-content: space-between;
     align-items: center;
 }
-
 .hero {
     display: flex;
     justify-content: center;
@@ -51,5 +52,14 @@ article {
     height: 25px;
     width: 25px;
 }
-
-.content {}
+.reply {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.reply button {
+    border: none;
+}
+.content {
+    margin: 15px;
+}
