@@ -1,15 +1,12 @@
 import React from 'react'
 import ReplyList from '../ReplyList'
+import Score from '../Score'
 
 const Commet = ({ comment }) => {
   return (
     <div className='container'>
       <article>
-        <div className='score'>
-          <button>+</button>
-          <span>{comment.score}</span>
-          <button>-</button>
-        </div>
+        <Score score={comment.score} />
         <div className='comment-body'>
           <div className='wrapper'>
             <div className="hero">
