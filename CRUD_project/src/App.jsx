@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import data from "./Data/data.json"
 import CommentList from './components/comments/CommentList';
+import CommentForm from './components/comments/CommentForm';
 
 const App = () => {
   const [comments, setComments] = useState(data.comments);
@@ -10,6 +11,7 @@ const App = () => {
   return (
     <main>
       <CommentList comments={comments} />
+      <CommentForm currentUser={currentUser} />
     </main>
   )
 }

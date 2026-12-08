@@ -5,7 +5,7 @@ const ReplyList = ({ replies }) => {
     return (
         <div className='reply-container'>
             {replies.map((reply) => (
-                <div key={reply.id} className='reply'>
+                <div key={reply.id} className="reply-item">
                     <Score score={reply.score} />
                     <div className='comment-body'>
                         <div className='wrapper'>
@@ -14,7 +14,7 @@ const ReplyList = ({ replies }) => {
                                 <h3>{reply.user.username}</h3>
                                 <p>{reply.createdAt}</p>
                             </div>
-                            <div className='reply'>
+                            <div className="reply-action">
                                 <img src="/images/icon-reply.svg" alt="icon-reply" />
                                 <button>reply</button>
                             </div>
