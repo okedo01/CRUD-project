@@ -8,7 +8,7 @@ const Commet = ({ comment, addReply }) => {
 
   function handleAddReply(content) {
     setShowReplyForm(false);
-    addReply(comment.id, content)
+    addReply(content, comment.id)
   }
 
   return (
@@ -33,7 +33,7 @@ const Commet = ({ comment, addReply }) => {
         </div>
       </article>
       {showReplyForm && (
-        <ReplyForm addReply={addReply(handleAddReply)} onCancel={() => setShowReplyForm(false)} />
+        <ReplyForm addReply={(handleAddReply)} onCancel={() => setShowReplyForm(false)} />
       )}
       <div className="reply-contents">
         {comment.replies.length > 0 && (

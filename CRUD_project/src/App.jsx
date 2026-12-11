@@ -50,7 +50,6 @@ const App = () => {
     <main>
       <CommentList comments={comments} addReply={addReply} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
-      <ReplyForm addReply={addReply} />
     </main>
   )
 }
