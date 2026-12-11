@@ -24,7 +24,7 @@ const App = () => {
   }
 
   function addReply(content, commentId) {
-    const parentComment = comments.find((comment)=> (
+    const parentComment = comments.find((comment) => (
       comment.id === commentId
     ));
     const newReply = {
@@ -37,7 +37,7 @@ const App = () => {
       replies: []
     }
     setComments((comments) => comments.map((comment) => {
-      if(comment.id === commentId){
+      if (comment.id === commentId) {
         return {
           ...comment, replies: [...comment.replies, newReply]
         }
@@ -46,9 +46,37 @@ const App = () => {
     }))
   }
 
+  function upvote(commentId) {
+    setComments((comments) => (
+      comments.map((comment) => {
+        if (comment.id === commentId) {
+          return {
+            ...comment, score: comment.score + 1
+          }
+        } else {
+          return comment;
+        }
+      })
+    ))
+  }
+
+  function downvote(commentId) {
+    setComments((comments) => (
+      comments.map((comment) => {
+        if (comment.id === commentId) {
+          return {
+            ...comment, score: comment.score - 1
+          }
+        } else {
+          return comment;
+        }
+      })
+    ))
+  }
+
   return (
     <main>
-      <CommentList comments={comments} addReply={addReply} />
+      <CommentList comments={comments} addReply={addReply} upvote={upvote} downvote={downvote} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )

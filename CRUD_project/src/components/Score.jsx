@@ -1,11 +1,11 @@
 import React from 'react'
 
-const Score = ({score}) => {
+const Score = ({score, upvote, downvote}) => {
   return (
     <div className='score'>
-      <button>+</button>
+      <button onClick={upvote}>+</button>
       <span>{score}</span>
-      <button>-</button>
+      <button onClick={downvote}>-</button>
     </div>
   )
 }

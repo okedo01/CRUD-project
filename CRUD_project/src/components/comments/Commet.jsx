@@ -3,7 +3,7 @@ import ReplyList from '../ReplyList'
 import Score from '../Score'
 import ReplyForm from '../ReplyForm';
 
-const Commet = ({ comment, addReply }) => {
+const Commet = ({ comment, addReply, upvote, downvote }) => {
   const [showReplyForm, setShowReplyForm] = useState(false);
 
   function handleAddReply(content) {
@@ -14,7 +14,7 @@ const Commet = ({ comment, addReply }) => {
   return (
     <div className='container'>
       <article>
-        <Score score={comment.score} />
+        <Score score={comment.score} upvote={() => upvote(comment.id)} downvote={() => downvote(comment.id)} />
         <div className='comment-body'>
           <div className='wrapper'>
             <div className="hero">
