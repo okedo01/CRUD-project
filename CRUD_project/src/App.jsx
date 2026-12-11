@@ -8,10 +8,24 @@ const App = () => {
 
   const currentUser = data.currentUser;
 
+  function addComment(content) {
+    const newComment = {
+      id: Date.now(),
+      content: content,
+      createdAt: "just now",
+      score: 0,
+      user: currentUser,
+      replies: []
+    }
+    setComments((comments) => [
+      ...comments, newComment
+    ])
+  }
+
   return (
     <main>
       <CommentList comments={comments} />
-      <CommentForm currentUser={currentUser} />
+      <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )
 }

@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
 
-const CommentForm = ({ currentUser }) => {
+const CommentForm = ({ currentUser, addComment }) => {
     const [content, setContent] = useState("");
-    const handleSubmit = (e) => {
-        console.log(e)
+    function handleSubmit(e) {
+        e.preventDefault();
+        addComment(content);
+        setContent("");
     }
 
     return (
