@@ -65,7 +65,7 @@ const App = () => {
       comments.map((comment) => {
         if (comment.id === commentId) {
           return {
-            ...comment, score: comment.score - 1
+            ...comment, score: Math.max(0, comment.score - 1)
           }
         } else {
           return comment;
