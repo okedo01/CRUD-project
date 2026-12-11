@@ -1,8 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 import ReplyList from '../ReplyList'
 import Score from '../Score'
+import ReplyForm from '../ReplyForm';
 
-const Commet = ({ comment }) => {
+const Commet = ({ comment, addReply }) => {
+  const [showReplyForm, setShowReplyForm] = useState(false);
+
+  function handleAddReply(content) {
+    setShowReplyForm(false);
+    addReply(comment.id, content)
+  }
+
   return (
     <div className='container'>
       <article>
@@ -16,12 +24,17 @@ const Commet = ({ comment }) => {
             </div>
             <div className='reply'>
               <img src="/images/icon-reply.svg" alt="icon-reply" />
-              <button>reply</button>
+              <button className='reply-btn' onClick={() => setShowReplyForm(!showReplyForm)}>
+                {showReplyForm ? "cancel" : "reply"}
+              </button>
             </div>
           </div>
           <p className='content'>{comment.content}</p>
         </div>
       </article>
+      {showReplyForm && (
+        <ReplyForm addReply={addReply(handleAddReply)} onCancel={() => setShowReplyForm(false)} />
+      )}
       <div className="reply-contents">
         {comment.replies.length > 0 && (
           <ReplyList replies={comment.replies} />

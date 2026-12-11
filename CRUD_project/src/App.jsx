@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import data from "./Data/data.json"
 import CommentList from './components/comments/CommentList';
 import CommentForm from './components/comments/CommentForm';
+import ReplyForm from './components/ReplyForm';
 
 const App = () => {
   const [comments, setComments] = useState(data.comments);
@@ -22,10 +23,34 @@ const App = () => {
     ])
   }
 
+  function addReply(content, commentId) {
+    const parentComment = comments.find((comment)=> (
+      comment.id === commentId
+    ));
+    const newReply = {
+      id: Date.now(),
+      content: content,
+      createdAt: "just now",
+      score: 0,
+      user: currentUser,
+      replyingTo: parentComment.user.username,
+      replies: []
+    }
+    setComments((comments) => comments.map((comment) => {
+      if(comment.id === commentId){
+        return {
+          ...comment, replies: [...comment.replies, newReply]
+        }
+      }
+      return comment;
+    }))
+  }
+
   return (
     <main>
-      <CommentList comments={comments} />
+      <CommentList comments={comments} addReply={addReply} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
+      <ReplyForm addReply={addReply} />
     </main>
   )
 }

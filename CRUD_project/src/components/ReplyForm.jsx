@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const ReplyForm = () => {
+const ReplyForm = ({addReply}) => {
     const [content, setContent] = useState("");
 
     function handleSubmit(e) {
@@ -8,6 +8,7 @@ const ReplyForm = () => {
         if (content.trim() === "") {
             setContent("Please! Enter a content");
         } else {
+            addReply(content);
             setContent("")
         }
     }
