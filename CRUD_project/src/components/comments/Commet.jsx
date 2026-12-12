@@ -9,7 +9,8 @@ const Commet = ({
   upvote,
   downvote,
   deleteComment,
-  deleteReply }) => {
+  deleteReply,
+  currentUser }) => {
   const [showReplyForm, setShowReplyForm] = useState(false);
 
   function handleAddReply(content) {
@@ -29,6 +30,9 @@ const Commet = ({
               <p>{comment.createdAt}</p>
             </div>
             <div className='reply'>
+              {comment.user.username === currentUser.username && (
+                <button onClick={() => deleteComment(comment.id)}>DELETE</button>
+              ) }
               <img src="/images/icon-reply.svg" alt="icon-reply" />
               <button className='reply-btn' onClick={() => setShowReplyForm(!showReplyForm)}>
                 {showReplyForm ? "cancel" : "reply"}

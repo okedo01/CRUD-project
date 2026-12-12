@@ -110,9 +110,7 @@ const App = () => {
 
   function deleteComment(commentId) {
     setComments((comments) => (
-      comments.map((comment) => {
-        comment.filter((comment) => comment.id === commentId)
-      })
+      comments.filter((comment) => comment.id !== commentId)
     ))
   }
 
@@ -138,7 +136,8 @@ const App = () => {
         upvote={upvote}
         downvote={downvote}
         deleteComment={deleteComment}
-        deleteReply={deleteReply} />
+        deleteReply={deleteReply}
+        currentUser={currentUser} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )
