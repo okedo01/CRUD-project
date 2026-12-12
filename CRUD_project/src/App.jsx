@@ -108,9 +108,37 @@ const App = () => {
     ))
   }
 
+  function deleteComment(commentId) {
+    setComments((comments) => (
+      comments.map((comment) => {
+        comment.filter((comment) => comment.id === commentId)
+      })
+    ))
+  }
+
+  function deleteReply(commentId, replyId) {
+    setComments((comments) => (
+      comments.map((comment) => {
+        if (comment.id === commentId) {
+          return {
+            ...comment, replies: comment.replies.filter((reply) => reply.id === replyId)
+          }
+        } else {
+          return comment
+        }
+      })
+    ))
+  }
+
   return (
     <main>
-      <CommentList comments={comments} addReply={addReply} upvote={upvote} downvote={downvote} />
+      <CommentList
+        comments={comments}
+        addReply={addReply}
+        upvote={upvote}
+        downvote={downvote}
+        deleteComment={deleteComment}
+        deleteReply={deleteReply} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )

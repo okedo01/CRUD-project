@@ -3,7 +3,13 @@ import ReplyList from '../ReplyList'
 import Score from '../Score'
 import ReplyForm from '../ReplyForm';
 
-const Commet = ({ comment, addReply, upvote, downvote }) => {
+const Commet = ({
+  comment,
+  addReply,
+  upvote,
+  downvote,
+  deleteComment,
+  deleteReply }) => {
   const [showReplyForm, setShowReplyForm] = useState(false);
 
   function handleAddReply(content) {
