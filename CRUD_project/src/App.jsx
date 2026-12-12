@@ -46,67 +46,67 @@ const App = () => {
     }))
   }
 
- 
-function upvote(commentId, replyId = null) {
-  setComments((comments) =>
-    comments.map((comment) => {
 
-      // Upvote a parent comment
-      if (comment.id === commentId && replyId === null) {
-        return {
-          ...comment,
-          score: comment.score + 1
-        };
-      }
+  function upvote(commentId, replyId = null) {
+    setComments((comments) =>
+      comments.map((comment) => {
 
-      // Upvote a reply
-      if (comment.id === commentId) {
-        return {
-          ...comment,
-          replies: comment.replies.map((reply) => {
-            if (reply.id === replyId) {
-              return {
-                ...reply,
-                score: reply.score + 1
-              };
-            }
-
-            return reply;
-          })
-        };
-      }
-
-      return comment;
-    })
-  );
-}
-
-function downvote(commentId, replyId = null) {
-  setComments((comments) => (
-    comments.map((comment) => {
-      if(comment.id === commentId && replyId === null) {
-        return {
-          ...comment, score: Math.max(0, comment.score - 1)
+        // Upvote a parent comment
+        if (comment.id === commentId && replyId === null) {
+          return {
+            ...comment,
+            score: comment.score + 1
+          };
         }
-      }
-      if(comment.id === commentId) {
-        return {
-          ...comment, replies: comment.replies.map((reply) => {
-            if(reply.id === replyId) {
-              return {
-                ...reply, score: Math.max(0, reply.score - 1)
+
+        // Upvote a reply
+        if (comment.id === commentId) {
+          return {
+            ...comment,
+            replies: comment.replies.map((reply) => {
+              if (reply.id === replyId) {
+                return {
+                  ...reply,
+                  score: reply.score + 1
+                };
+              } else {
+                return reply;
               }
-            } else {
-              return reply
-            }
-          })
+            })
+          };
         }
-      } else {
-        return comment
-      }
-    })
-  ))
-}
+
+        return comment;
+      })
+    );
+  }
+
+  function downvote(commentId, replyId = null) {
+    setComments((comments) => (
+      comments.map((comment) => {
+        if (comment.id === commentId && replyId === null) {
+          return {
+            ...comment, score: Math.max(0, comment.score - 1)
+          }
+        }
+        if (comment.id === commentId) {
+          return {
+            ...comment, replies: comment.replies.map((reply) => {
+              if (reply.id === replyId) {
+                return {
+                  ...reply, score: Math.max(0, reply.score - 1)
+                }
+              } else {
+                return reply
+              }
+            })
+          }
+        } else {
+          return comment
+        }
+      })
+    ))
+  }
 
   return (
     <main>
