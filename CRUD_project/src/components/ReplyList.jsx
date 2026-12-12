@@ -1,12 +1,19 @@
 import React from 'react'
 import Score from './Score'
 
-const ReplyList = ({ replies }) => {
+const ReplyList = ({
+    replies,
+    commentId,
+    upvote,
+    downvote }) => {
     return (
         <div className='reply-container'>
             {replies.map((reply) => (
                 <div key={reply.id} className="reply-item">
-                    <Score score={reply.score} />
+                    <Score
+                        score={reply.score}
+                        upvote={() => upvote(commentId, reply.id)}
+                        downvote={() => downvote(commentId, reply.id)} />
                     <div className='comment-body'>
                         <div className='wrapper'>
                             <div className="hero">

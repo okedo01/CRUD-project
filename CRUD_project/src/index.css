@@ -251,8 +251,6 @@ article .reply {
     padding-left: 12px;
   }
 
-  /* COMMENT FORM */
-
   .comment-form {
     padding: 18px;
   }
@@ -278,5 +276,88 @@ article .reply {
     grid-column: 2;
     grid-row: 2;
     justify-self: end;
+  }
+}
+
+.reply-form-container {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.reply-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.reply-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 100px;
+  resize: vertical;
+  border: 1px solid #e9ebf0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #334253;
+  outline: none;
+}
+
+.reply-form textarea:focus {
+  border-color: #5357b6;
+}
+
+.reply-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.reply-form-actions button {
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.reply-btn {
+  background-color: #5357b6;
+  color: #ffffff;
+}
+
+.reply-btn:hover {
+  background-color: #c5c6ef;
+}
+
+.cancel-btn {
+  background-color: #f5f6fa;
+  color: #67727e;
+}
+
+.cancel-btn:hover {
+  background-color: #e9ebf0;
+}
+
+@media (max-width: 600px) {
+  .reply-form-container {
+    padding: 18px;
+  }
+
+  .reply-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .reply-form textarea {
+    width: 100%;
+    min-height: 90px;
+  }
+
+  .reply-form-actions {
+    justify-content: flex-end;
   }
 }

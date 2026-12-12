@@ -37,7 +37,11 @@ const Commet = ({ comment, addReply, upvote, downvote }) => {
       )}
       <div className="reply-contents">
         {comment.replies.length > 0 && (
-          <ReplyList replies={comment.replies} />
+          <ReplyList
+            replies={comment.replies}
+            commentId={comment.id}
+            upvote={upvote}
+            downvote={downvote} />
         )}
       </div>
     </div>
