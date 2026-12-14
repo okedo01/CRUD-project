@@ -113,7 +113,7 @@ const App = () => {
       comments.map((comment) => {
         if (comment.id === commentId) {
           return {
-            ...comment, replies: comment.replies.filter((reply) => reply.id === replyId)
+            ...comment, replies: comment.replies.filter((reply) => reply.id !== replyId)
           }
         } else {
           return comment
