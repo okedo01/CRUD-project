@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import ReplyList from '../ReplyList'
 import Score from '../Score'
 import ReplyForm from '../ReplyForm';
+import EditForm from '../EditForm';
 
 const Commet = ({
   comment,
@@ -39,7 +40,10 @@ const Commet = ({
             </div>
             <div className='reply'>
               {comment.user.username === currentUser.username && (
-                <button onClick={() => deleteComment(comment.id)}>DELETE</button>
+                <div>
+                  <button onClick={() => deleteComment(comment.id)}>DELETE</button>
+                  <button onClick={() => setIsEditing(true)}>Edit</button>
+                </div>
               )}
               <img src="/images/icon-reply.svg" alt="icon-reply" />
               <button className='reply-btn' onClick={() => setShowReplyForm(!showReplyForm)}>
@@ -47,7 +51,14 @@ const Commet = ({
               </button>
             </div>
           </div>
-          <p className='content'>{comment.content}</p>
+          {isEditing ? (
+            <EditForm
+              initialContent={comment.content}
+              onSave={handleSave}
+              onCancel={() => setIsEditing(false)} />
+          ) : (
+            <p className="content">{comment.content}</p>
+          )}
         </div>
       </article>
       {showReplyForm && (

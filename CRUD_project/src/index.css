@@ -361,3 +361,74 @@ article .reply {
     justify-content: flex-end;
   }
 }
+
+.edit-form-container {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.edit-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 15px;
+  border: 1px solid hsl(223, 19%, 85%);
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 16px;
+  color: hsl(212, 24%, 26%);
+  outline: none;
+}
+
+.edit-textarea:focus {
+  border-color: hsl(238, 40%, 52%);
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.save-btn,
+.cancel-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.save-btn {
+  background: hsl(238, 40%, 52%);
+}
+
+.cancel-btn {
+  background: hsl(358, 79%, 66%);
+}
+
+.save-btn:hover,
+.cancel-btn:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .edit-form {
+    padding: 12px;
+  }
+
+  .edit-textarea {
+    min-height: 120px;
+  }
+}
