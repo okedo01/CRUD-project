@@ -46,20 +46,15 @@ const App = () => {
     }))
   }
 
-
   function upvote(commentId, replyId = null) {
     setComments((comments) =>
       comments.map((comment) => {
-
-        // Upvote a parent comment
         if (comment.id === commentId && replyId === null) {
           return {
             ...comment,
             score: comment.score + 1
           };
         }
-
-        // Upvote a reply
         if (comment.id === commentId) {
           return {
             ...comment,
@@ -75,7 +70,6 @@ const App = () => {
             })
           };
         }
-
         return comment;
       })
     );

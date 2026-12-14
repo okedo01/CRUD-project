@@ -5,7 +5,10 @@ const ReplyList = ({
     replies,
     commentId,
     upvote,
-    downvote }) => {
+    downvote,
+    currentUser,
+    addReply,
+    deleteReply }) => {
     return (
         <div className='reply-container'>
             {replies.map((reply) => (
@@ -22,6 +25,9 @@ const ReplyList = ({
                                 <p>{reply.createdAt}</p>
                             </div>
                             <div className="reply-action">
+                                {reply.user.username === currentUser.username && (
+                                    <button onClick={() => deleteReply(commentId, reply.id)}>DELETE</button>
+                                )}
                                 <img src="/images/icon-reply.svg" alt="icon-reply" />
                                 <button>reply</button>
                             </div>

@@ -32,7 +32,7 @@ const Commet = ({
             <div className='reply'>
               {comment.user.username === currentUser.username && (
                 <button onClick={() => deleteComment(comment.id)}>DELETE</button>
-              ) }
+              )}
               <img src="/images/icon-reply.svg" alt="icon-reply" />
               <button className='reply-btn' onClick={() => setShowReplyForm(!showReplyForm)}>
                 {showReplyForm ? "cancel" : "reply"}
@@ -43,7 +43,7 @@ const Commet = ({
         </div>
       </article>
       {showReplyForm && (
-        <ReplyForm addReply={(handleAddReply)} onCancel={() => setShowReplyForm(false)} />
+        <ReplyForm addReply={handleAddReply} onCancel={() => setShowReplyForm(false)} />
       )}
       <div className="reply-contents">
         {comment.replies.length > 0 && (
@@ -51,7 +51,10 @@ const Commet = ({
             replies={comment.replies}
             commentId={comment.id}
             upvote={upvote}
-            downvote={downvote} />
+            downvote={downvote}
+            currentUser={currentUser}
+            addReply={addReply}
+            deleteReply={deleteReply} />
         )}
       </div>
     </div>
