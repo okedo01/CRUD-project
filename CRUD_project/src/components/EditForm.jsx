@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 
-const EditForm = () => {
-    const [content, setContent] = useState("");
+const EditForm = (onCancel, onSave, initialContent) => {
+    const [content, setContent] = useState(initialContent);
 
     function handleSubmit(e) {
         e.preventDefault();
         if(content.trim() === "") return;
+        onSave(content);
     }
   return (
     <div>
