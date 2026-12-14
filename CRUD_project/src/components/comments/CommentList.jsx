@@ -8,7 +8,8 @@ const CommentList = ({
   downvote,
   deleteComment,
   deleteReply,
-  currentUser }) => {
+  currentUser,
+  editComment }) => {
   return (
     <section>
       {comments.map((comment) => (
@@ -20,7 +21,8 @@ const CommentList = ({
             downvote={downvote}
             deleteComment={deleteComment}
             deleteReply={deleteReply}
-            currentUser={currentUser} />
+            currentUser={currentUser}
+            editComment={editComment} />
         </div>
       ))}
     </section>

@@ -122,6 +122,20 @@ const App = () => {
     ))
   }
 
+  function editComment(commentId, newContent) {
+    setComments((comments) => (
+      comments.map((comment) => {
+        if (comment.id === commentId) {
+          return {
+            ...comment, content: newContent
+          }
+        } else {
+          return comment
+        }
+      })
+    ))
+  }
+
   return (
     <main>
       <CommentList
@@ -131,7 +145,8 @@ const App = () => {
         downvote={downvote}
         deleteComment={deleteComment}
         deleteReply={deleteReply}
-        currentUser={currentUser} />
+        currentUser={currentUser}
+        editComment={editComment} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )

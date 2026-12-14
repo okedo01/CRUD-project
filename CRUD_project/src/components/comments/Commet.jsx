@@ -10,12 +10,20 @@ const Commet = ({
   downvote,
   deleteComment,
   deleteReply,
-  currentUser }) => {
+  currentUser,
+  editComment }) => {
+
   const [showReplyForm, setShowReplyForm] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
 
   function handleAddReply(content) {
     setShowReplyForm(false);
-    addReply(content, comment.id)
+    addReply(content, comment.id);
+  }
+
+  function handleSave(content) {
+    editComment(comment.id, content);
+    setIsEditing(false);
   }
 
   return (
