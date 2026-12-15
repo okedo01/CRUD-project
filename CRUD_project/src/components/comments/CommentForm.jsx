@@ -4,6 +4,7 @@ const CommentForm = ({ currentUser, addComment }) => {
     const [content, setContent] = useState("");
     function handleSubmit(e) {
         e.preventDefault();
+        if(content.trim() === "") return;
         addComment(content);
         setContent("");
     }
