@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import ReplyList from '../ReplyList'
 import Score from '../Score'
 import ReplyForm from '../ReplyForm';
@@ -40,9 +40,23 @@ const Commet = ({
             </div>
             <div className='reply'>
               {comment.user.username === currentUser.username && (
-                <div>
-                  <button onClick={() => deleteComment(comment.id)}>DELETE</button>
-                  <button onClick={() => setIsEditing(true)}>Edit</button>
+
+                <div className="comment-actions">
+                  <button
+                    className="delete-btn"
+                    onClick={() => deleteComment(comment.id)}
+                  >
+                    <img src="/images/icon-delete.svg" alt="" />
+                    DELETE
+                  </button>
+
+                  <button
+                    className="edit-btn"
+                    onClick={() => setIsEditing(true)}
+                  >
+                    <img src="/images/icon-edit.svg" alt="" />
+                    EDIT
+                  </button>
                 </div>
               )}
               <img src="/images/icon-reply.svg" alt="icon-reply" />

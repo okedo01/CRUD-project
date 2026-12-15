@@ -1,4 +1,3 @@
-import React from 'react'
 import Commet from './Commet'
 
 const CommentList = ({
