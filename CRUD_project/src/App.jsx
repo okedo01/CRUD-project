@@ -136,6 +136,28 @@ const App = () => {
     ))
   }
 
+ function editReply(commentId, replyId, newContent) {
+  setComments((comments) => (
+    comments.map((comment) => {
+      if(comment.id === commentId) {
+        return {
+          ...comment, replies: comment.replies.map((reply) => {
+            if(reply.id === replyId) {
+              return {
+                ...reply, content: newContent
+              }
+            } else {
+              return reply
+            }
+          })
+        }
+      } else {
+        return comment
+      }
+    })
+  ))
+ }
+
   return (
     <main>
       <CommentList
