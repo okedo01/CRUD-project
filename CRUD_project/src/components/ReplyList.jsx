@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import EditForm from './EditForm';
 import Score from './Score'
 
 const ReplyList = ({
@@ -7,7 +9,11 @@ const ReplyList = ({
     downvote,
     currentUser,
     addReply,
-    deleteReply }) => {
+    deleteReply,
+    editReply }) => {
+
+    const [editingReplyId, setEditingReplyId] = useState(null);
+
     return (
         <div className='reply-container'>
             {replies.map((reply) => (
@@ -25,19 +31,33 @@ const ReplyList = ({
                             </div>
                             <div className="reply-action">
                                 {reply.user.username === currentUser.username && (
-                                    <button onClick={() => deleteReply(commentId, reply.id)}>DELETE</button>
+                                    <div>
+                                        <button onClick={() => deleteReply(commentId, reply.id)}>DELETE</button>
+                                        <button onClick={() => setEditingReplyId(reply.id)}>EDIT</button>
+                                    </div>
                                 )}
                                 <img src="/images/icon-reply.svg" alt="icon-reply" />
                                 <button>reply</button>
                             </div>
                         </div>
-                        <p className='content'>
-                            <strong>@{reply.replyingTo}</strong> {reply.content}
-                        </p>
+                        <div>
+                            {editingReplyId === reply.id ? (
+                                <EditForm onSave={(newContent) => {
+                                    editReply(commentId, reply.id, newContent);
+                                    setEditingReplyId(null);
+                                }}
+                                    onCancel={() => setEditingReplyId(null)}
+                                />
+                            ) : (
+                                <p className='content'>
+                                    <strong>@{reply.replyingTo}</strong> {reply.content}
+                                </p>
+                            )}
+                        </div>
                     </div>
-                </div>
+                </div >
             ))}
-        </div>
+        </div >
     )
 }
 

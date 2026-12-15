@@ -168,7 +168,8 @@ const App = () => {
         deleteComment={deleteComment}
         deleteReply={deleteReply}
         currentUser={currentUser}
-        editComment={editComment} />
+        editComment={editComment}
+        editReply={editReply} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )

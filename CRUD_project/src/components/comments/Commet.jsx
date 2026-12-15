@@ -12,7 +12,8 @@ const Commet = ({
   deleteComment,
   deleteReply,
   currentUser,
-  editComment }) => {
+  editComment,
+  editReply }) => {
 
   const [showReplyForm, setShowReplyForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -87,7 +88,8 @@ const Commet = ({
             downvote={downvote}
             currentUser={currentUser}
             addReply={addReply}
-            deleteReply={deleteReply} />
+            deleteReply={deleteReply}
+            editReply={editReply} />
         )}
       </div>
     </div>
