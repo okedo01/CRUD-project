@@ -5,7 +5,14 @@ import CommentForm from './components/comments/CommentForm';
 import ReplyForm from './components/ReplyForm';
 
 const App = () => {
-  const [comments, setComments] = useState(data.comments);
+  const [comments, setComments] = useState(() => {
+    const savedComments = localStorage.getItem("comments");
+    if(savedComments) {
+      return JSON.parse(savedComments);
+    } else {
+      return data.comments;
+    }
+  });
 
   const currentUser = data.currentUser;
 
