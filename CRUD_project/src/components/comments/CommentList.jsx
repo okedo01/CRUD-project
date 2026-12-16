@@ -9,9 +9,11 @@ const CommentList = ({
   deleteReply,
   currentUser,
   editComment,
-  editReply }) => {
+  editReply,
+resetComments }) => {
   return (
     <section>
+      <button onClick={resetComments}>Reset</button>
       {comments.map((comment) => (
         <div key={comment.id}>
           <Commet

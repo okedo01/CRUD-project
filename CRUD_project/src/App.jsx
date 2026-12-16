@@ -7,7 +7,7 @@ import ReplyForm from './components/ReplyForm';
 const App = () => {
   const [comments, setComments] = useState(() => {
     const savedComments = localStorage.getItem("comments");
-    if(savedComments) {
+    if (savedComments) {
       return JSON.parse(savedComments);
     } else {
       return data.comments;
@@ -147,27 +147,32 @@ const App = () => {
     ))
   }
 
- function editReply(commentId, replyId, newContent) {
-  setComments((comments) => (
-    comments.map((comment) => {
-      if(comment.id === commentId) {
-        return {
-          ...comment, replies: comment.replies.map((reply) => {
-            if(reply.id === replyId) {
-              return {
-                ...reply, content: newContent
+  function editReply(commentId, replyId, newContent) {
+    setComments((comments) => (
+      comments.map((comment) => {
+        if (comment.id === commentId) {
+          return {
+            ...comment, replies: comment.replies.map((reply) => {
+              if (reply.id === replyId) {
+                return {
+                  ...reply, content: newContent
+                }
+              } else {
+                return reply
               }
-            } else {
-              return reply
-            }
-          })
+            })
+          }
+        } else {
+          return comment
         }
-      } else {
-        return comment
-      }
-    })
-  ))
- }
+      })
+    ))
+  }
+
+  function resetComments() {
+    localStorage.removeItem("comments");
+    setComments(data.comments);
+  }
 
   return (
     <main>
@@ -180,7 +185,8 @@ const App = () => {
         deleteReply={deleteReply}
         currentUser={currentUser}
         editComment={editComment}
-        editReply={editReply} />
+        editReply={editReply}
+        resetComments={resetComments} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )
