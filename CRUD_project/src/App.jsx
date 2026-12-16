@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import data from "./Data/data.json"
 import CommentList from './components/comments/CommentList';
 import CommentForm from './components/comments/CommentForm';
@@ -13,6 +13,10 @@ const App = () => {
       return data.comments;
     }
   });
+
+  useEffect(() => {
+    localStorage.setItem("comments", JSON.stringify(comments));
+  }, [comments])
 
   const currentUser = data.currentUser;
 
