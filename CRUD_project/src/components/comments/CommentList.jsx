@@ -10,7 +10,8 @@ const CommentList = ({
   currentUser,
   editComment,
   editReply,
-resetComments }) => {
+  resetComments,
+  openDeleteModal }) => {
   return (
     <section>
       <button onClick={resetComments}>Reset</button>
@@ -25,7 +26,8 @@ resetComments }) => {
             deleteReply={deleteReply}
             currentUser={currentUser}
             editComment={editComment}
-            editReply={editReply} />
+            editReply={editReply}
+            openDeleteModal={openDeleteModal} />
         </div>
       ))}
     </section>

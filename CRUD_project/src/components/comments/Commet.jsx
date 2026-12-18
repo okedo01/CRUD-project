@@ -13,7 +13,8 @@ const Commet = ({
   deleteReply,
   currentUser,
   editComment,
-  editReply }) => {
+  editReply,
+  openDeleteModal }) => {
 
   const [showReplyForm, setShowReplyForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -45,7 +46,10 @@ const Commet = ({
                 <div className="comment-actions">
                   <button
                     className="delete-btn"
-                    onClick={() => deleteComment(comment.id)}
+                    onClick={() => openDeleteModal({
+                      type: "comment",
+                      commentId: comment.id
+                    })}
                   >
                     <img src="/images/icon-delete.svg" alt="" />
                     DELETE

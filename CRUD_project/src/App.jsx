@@ -3,6 +3,7 @@ import data from "./Data/data.json"
 import CommentList from './components/comments/CommentList';
 import CommentForm from './components/comments/CommentForm';
 import ReplyForm from './components/ReplyForm';
+import ConfirmModal from './components/ConfirmModal';
 
 const App = () => {
   const [comments, setComments] = useState(() => {
@@ -183,27 +184,33 @@ const App = () => {
   }
 
   function confirmDelete() {
-    if(!deleteTarget) return;
+    if (!deleteTarget) return;
 
-    if(deleteTarget.type === "comment") {
+    if (deleteTarget.type === "comment") {
       deleteComment(deleteTarget.commentId);
     }
 
-    if(deleteTarget.type === "reply") {
+    if (deleteTarget.type === "reply") {
       deleteReply(deleteTarget.commentId, deleteTarget.replyId);
     }
 
     setShowModal(false);
     setDeleteTarget(null);
   }
-  
+
   function cancelDelete() {
     setShowModal(false);
     setDeleteTarget(null);
   }
-  
+
   return (
     <main>
+      {showModal && (
+        <ConfirmModal
+          message="Are you sure you want to delete this comment? This action cannot be undone."
+          onConfirm={confirmDelete}
+          onCancel={cancelDelete} />
+      )}
       <CommentList
         comments={comments}
         addReply={addReply}
@@ -214,7 +221,8 @@ const App = () => {
         currentUser={currentUser}
         editComment={editComment}
         editReply={editReply}
-        resetComments={resetComments} />
+        resetComments={resetComments}
+        openDeleteModal={openDeleteModal} />
       <CommentForm currentUser={currentUser} addComment={addComment} />
     </main>
   )
