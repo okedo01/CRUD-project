@@ -182,6 +182,21 @@ const App = () => {
     setShowModal(true);
   }
 
+  function confirmDelete() {
+    if(!deleteTarget) return;
+
+    if(deleteTarget.type === "comment") {
+      deleteComment(deleteTarget.commentId);
+    }
+
+    if(deleteTarget.type === "reply") {
+      deleteReply(deleteTarget.commentId, deleteTarget.replyId);
+    }
+
+    setShowModal(false);
+    setDeleteTarget(null);
+  }
+  
   return (
     <main>
       <CommentList
