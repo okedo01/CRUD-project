@@ -9,7 +9,6 @@ const Commet = ({
   addReply,
   upvote,
   downvote,
-  deleteComment,
   deleteReply,
   currentUser,
   editComment,
