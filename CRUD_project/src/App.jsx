@@ -177,6 +177,11 @@ const App = () => {
     setComments(data.comments);
   }
 
+  function openDeleteModal(target) {
+    setDeleteTarget(target);
+    setShowModal(true);
+  }
+
   return (
     <main>
       <CommentList
