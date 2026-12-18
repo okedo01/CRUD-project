@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import data from "./Data/data.json"
 import CommentList from './components/comments/CommentList';
 import CommentForm from './components/comments/CommentForm';
-import ReplyForm from './components/ReplyForm';
 import ConfirmModal from './components/ConfirmModal';
 
 const App = () => {

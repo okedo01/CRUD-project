@@ -32,17 +32,31 @@ const ReplyList = ({
                             </div>
                             <div className="reply-action">
                                 {reply.user.username === currentUser.username && (
-                                    <div>
-                                        <button onClick={() => openDeleteModal({
-                                            type: "reply",
-                                            commentId: commentId.id,
-                                            replyId: reply.id
-                                        })}>DELETE</button>
-                                        <button onClick={() => setEditingReplyId(reply.id)}>EDIT</button>
+                                    <div className="reply-owner-actions">
+                                        <button
+                                            className="delete-btn"
+                                            onClick={() => openDeleteModal({
+                                                type: "reply",
+                                                commentId: commentId,
+                                                replyId: reply.id
+                                            })}
+                                        >
+                                            DELETE
+                                        </button>
+
+                                        <button
+                                            className="edit-btn"
+                                            onClick={() => setEditingReplyId(reply.id)}
+                                        >
+                                            EDIT
+                                        </button>
                                     </div>
                                 )}
-                                <img src="/images/icon-reply.svg" alt="icon-reply" />
-                                <button>reply</button>
+
+                                {/* <div className="reply-button">
+                                    <img src="/images/icon-reply.svg" alt="" />
+                                    <button>reply</button>
+                                </div> */}
                             </div>
                         </div>
                         <div>
@@ -67,3 +81,4 @@ const ReplyList = ({
 }
 
 export default ReplyList
+

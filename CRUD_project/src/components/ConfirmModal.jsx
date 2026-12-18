@@ -1,3 +1,4 @@
+
 const ConfirmModal = ({ onConfirm, onCancel, message }) => {
   return (
     <div className="modal-overlay">
@@ -7,11 +8,11 @@ const ConfirmModal = ({ onConfirm, onCancel, message }) => {
         <p>{message}</p>
 
         <div className="modal-actions">
-          <button onClick={onCancel}>
+          <button className="cancel-btn" onClick={onCancel}>
             NO, CANCEL
           </button>
 
-          <button onClick={onConfirm}>
+          <button className="delete-btn" onClick={onConfirm}>
             YES, DELETE
           </button>
         </div>

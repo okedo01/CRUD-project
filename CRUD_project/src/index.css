@@ -120,6 +120,7 @@ article .reply {
 
 .reply-action {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
@@ -136,6 +137,21 @@ article .reply {
 
 .reply-action button:hover {
   opacity: 0.5;
+}
+
+.reply-owner-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reply-owner-actions button {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.reply-owner-actions .delete-btn {
+  background-color: whitesmoke;
 }
 
 .reply-btn {
@@ -164,7 +180,7 @@ article .reply {
 }
 
 .delete-btn {
-  color: hsl(358, 79%, 66%);
+  color: hsl(238, 40%, 52%);
 }
 
 .edit-btn {
@@ -466,5 +482,99 @@ article .reply {
 
   .edit-textarea {
     min-height: 120px;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+.modal h2 {
+  color: hsl(212, 24%, 26%);
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.modal p {
+  color: hsl(211, 10%, 45%);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-actions button {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 10px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cancel-btn {
+  background: hsl(211, 10%, 45%);
+}
+
+.cancel-btn:hover {
+  background: hsl(212, 24%, 26%);
+}
+
+.delete-btn {
+  background: hsl(358, 79%, 66%);
+}
+
+.delete-btn:hover {
+  background: hsl(357, 100%, 86%);
+  color: white;
+}
+
+.modal-actions button:active {
+  transform: scale(0.97);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 24px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
   }
 }
