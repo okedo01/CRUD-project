@@ -18,6 +18,9 @@ const App = () => {
     localStorage.setItem("comments", JSON.stringify(comments));
   }, [comments])
 
+  const [showModal, setShowModal] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
   const currentUser = data.currentUser;
 
   function addComment(content) {
