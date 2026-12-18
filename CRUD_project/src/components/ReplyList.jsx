@@ -10,7 +10,8 @@ const ReplyList = ({
     currentUser,
     addReply,
     deleteReply,
-    editReply }) => {
+    editReply,
+    openDeleteModal }) => {
 
     const [editingReplyId, setEditingReplyId] = useState(null);
 
@@ -32,7 +33,11 @@ const ReplyList = ({
                             <div className="reply-action">
                                 {reply.user.username === currentUser.username && (
                                     <div>
-                                        <button onClick={() => deleteReply(commentId, reply.id)}>DELETE</button>
+                                        <button onClick={() => openDeleteModal({
+                                            type: "reply",
+                                            commentId: commentId.id,
+                                            replyId: reply.id
+                                        })}>DELETE</button>
                                         <button onClick={() => setEditingReplyId(reply.id)}>EDIT</button>
                                     </div>
                                 )}

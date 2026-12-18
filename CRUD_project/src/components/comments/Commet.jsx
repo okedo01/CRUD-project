@@ -93,7 +93,8 @@ const Commet = ({
             currentUser={currentUser}
             addReply={addReply}
             deleteReply={deleteReply}
-            editReply={editReply} />
+            editReply={editReply}
+            openDeleteModal={openDeleteModal} />
         )}
       </div>
     </div>
