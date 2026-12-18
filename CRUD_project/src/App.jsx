@@ -197,6 +197,11 @@ const App = () => {
     setDeleteTarget(null);
   }
   
+  function cancelDelete() {
+    setShowModal(false);
+    setDeleteTarget(null);
+  }
+  
   return (
     <main>
       <CommentList
