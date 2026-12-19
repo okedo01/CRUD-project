@@ -61,10 +61,12 @@ const ReplyList = ({
                         </div>
                         <div>
                             {editingReplyId === reply.id ? (
-                                <EditForm onSave={(newContent) => {
-                                    editReply(commentId, reply.id, newContent);
-                                    setEditingReplyId(null);
-                                }}
+                                <EditForm
+                                    initialContent={reply.content}
+                                    onSave={(newContent) => {
+                                        editReply(commentId, reply.id, newContent);
+                                        setEditingReplyId(null);
+                                    }}
                                     onCancel={() => setEditingReplyId(null)}
                                 />
                             ) : (
