@@ -54,4 +54,36 @@ it("Should call addReply with the reply content when submitted", async () => {
     expect(addReply).toHaveBeenCalledTimes(1);
     expect(addReply).toHaveBeenCalledWith("This is my first reply");
 });
+
+it("Should not call addReply when the reply is empty", async () => {
+    const user = userEvent.setup();
+    const addReply = vi.fn();
+
+    render(
+        <ReplyForm
+            addReply={addReply}
+            onCancel={() => {}}
+        />
+    );
+
+    await user.click(screen.getByRole("button", { name: /REPLY/i }));
+
+    expect(addReply).not.toHaveBeenCalled();
+});
+
+it("Should call onCancel when CANCEL is clicked", async () => {
+    const user = userEvent.setup();
+    const onCancel = vi.fn();
+
+    render(
+        <ReplyForm
+            addReply={() => {}}
+            onCancel={onCancel}
+        />
+    );
+
+    await user.click(screen.getByRole("button", { name: /CANCEL/i }));
+
+    expect(onCancel).toHaveBeenCalledTimes(1);
+});
 });
