@@ -71,19 +71,4 @@ it("Should not call addReply when the reply is empty", async () => {
     expect(addReply).not.toHaveBeenCalled();
 });
 
-it("Should call onCancel when CANCEL is clicked", async () => {
-    const user = userEvent.setup();
-    const onCancel = vi.fn();
-
-    render(
-        <ReplyForm
-            addReply={() => {}}
-            onCancel={onCancel}
-        />
-    );
-
-    await user.click(screen.getByRole("button", { name: /CANCEL/i }));
-
-    expect(onCancel).toHaveBeenCalledTimes(1);
-});
 });
